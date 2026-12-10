@@ -1,62 +1,266 @@
+
 <!DOCTYPE html>
 <html lang="ht">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101b35">
-<title>BIGCASH | Bous dijital</title>
+<title>BIGCASH - Finans dijital</title>
 <style>
-:root{--navy:#101b35;--navy2:#18294b;--gold:#e7bd62;--bg:#f4f6fa;--ink:#17233b;--muted:#718096;--white:#fff;--line:#e7ebf2}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
-header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:white;padding:22px 18px 28px;border-radius:0 0 24px 24px}
-.top{display:flex;justify-content:space-between;align-items:center}.logo{font-size:24px;font-weight:900;letter-spacing:1px}.logo span{color:var(--gold)}.tag{font-size:10px;color:#cbd5e1;letter-spacing:2px;margin-top:4px}
-.pill{border:1px solid #52617b;border-radius:30px;padding:8px 11px;font-size:11px;color:#f4d996}
-main{max-width:520px;margin:auto;padding:0 16px 36px}.balance{margin-top:-2px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:18px;margin-top:20px}
-.small{font-size:12px;color:#cbd5e1}.amount{font-size:30px;font-weight:800;margin:8px 0}.demo{font-size:10px;color:#f6d98e}
-h2{font-size:17px;margin:24px 0 12px}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.action{background:white;border:1px solid var(--line);border-radius:15px;padding:17px 12px;text-align:left;cursor:pointer;color:var(--ink);box-shadow:0 3px 12px #14213b08}
-.action .ico{font-size:22px;display:block;margin-bottom:10px}.action b{font-size:14px}.action small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
-.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.muted{color:var(--muted);font-size:12px}
-.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0;padding-bottom:0}
-.btn{background:var(--navy);color:white;border:0;border-radius:12px;padding:13px 16px;font-weight:700;width:100%;cursor:pointer;margin-top:12px}
-.notice{background:#fff8e8;border:1px solid #f2dfb4;color:#72551a;border-radius:12px;padding:12px;font-size:11px;line-height:1.5;margin-top:16px}
-footer{text-align:center;color:#8993a5;font-size:10px;padding:22px}
-.modal{display:none;position:fixed;inset:0;background:#07122599;align-items:flex-end;justify-content:center;padding:14px;z-index:5}.modal.open{display:flex}
-.sheet{background:white;border-radius:20px 20px 14px 14px;padding:20px;width:100%;max-width:500px}
-.sheet h3{margin:0 0 8px}.sheet p{font-size:13px;color:var(--muted);line-height:1.5}
-input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;margin:7px 0;font-size:14px}
-.close{float:right;border:0;background:#eef1f6;border-radius:50%;width:30px;height:30px;font-size:18px}
-@media(min-width:600px){body{padding:25px 0}header{max-width:520px;margin:auto;border-radius:24px}main{padding-bottom:20px}}
+:root{--navy:#07182f;--blue:#10294b;--gold:#e8b84b;--white:#fff;--muted:#aebbd0}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4f8;color:#14243b;font-family:Arial,sans-serif}
+header{background:var(--navy);color:white;padding:18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:900;color:var(--gold);letter-spacing:2px}
+header button{background:var(--gold);border:0;padding:10px;border-radius:8px;font-weight:bold}
+main{max-width:950px;margin:auto;padding:16px}
+.card{background:white;border-radius:15px;padding:18px;margin:14px 0;box-shadow:0 3px 15px #14243b10}
+.hero{background:linear-gradient(135deg,var(--navy),#174575);color:white}
+.hero small{color:var(--muted)}
+.balance{font-size:32px;font-weight:bold;color:var(--gold);margin:12px 0}
+h2{font-size:19px;margin-top:0}
+h3{font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.action{background:var(--blue);color:white;border:0;padding:16px 8px;border-radius:12px;font-weight:bold;font-size:14px}
+.action span{display:block;font-size:23px;margin-bottom:7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #d5dce6;border-radius:9px;font-size:15px;margin:7px 0 13px}
+label{font-size:13px;font-weight:bold}
+.primary{width:100%;padding:14px;border:0;border-radius:9px;background:var(--gold);font-weight:bold;font-size:15px}
+.secondary{background:var(--blue);color:white}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
+nav button{border:0;padding:12px 3px;border-radius:9px;background:#dfe6ef;color:var(--navy);font-weight:bold;font-size:12px}
+nav button.active{background:var(--navy);color:white}
+.page{display:none}
+.page.active{display:block}
+.muted{color:#68778b;font-size:13px}
+.note{background:#fff5dc;color:#72551c;padding:12px;border-radius:9px;font-size:12px;line-height:1.5}
+.row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #edf0f4;font-size:13px}
+.hidden{display:none!important}
+footer{text-align:center;color:#7a8798;padding:25px;font-size:12px}
+#message{font-size:13px;margin:10px 0;color:#9a5b00}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
+
 <header>
- <div class="top"><div><div class="logo">BIG<span>CASH</span></div><div class="tag">PLATFÒM FINANSYE DIJITAL</div></div><div class="pill">VÈSYON DEMO</div></div>
- <div class="balance"><div class="small">Balans total (demo)</div><div class="amount">0.00 USD</div><div class="demo">Egzanp entèfas — pa gen lajan reyèl ladan l</div></div>
+ <div class="logo">BIGCASH</div>
+ <button onclick="logout()">Dekonekte</button>
 </header>
+
 <main>
- <h2>Bonjou 👋</h2>
- <div class="muted">Byenvini sou espas BIGCASH ou.</div>
- <h2>Sèvis prensipal yo</h2>
- <div class="actions">
-  <button class="action" onclick="show('Achte USDT','Nan vèsyon reyèl la, ou pral kapab mande achte USDT ak goud. Peman NatCash poko konekte.')"><span class="ico">💵</span><b>Achte USDT</b><small>Goud → USDT</small></button>
-  <button class="action" onclick="show('Vann USDT','Nan vèsyon reyèl la, ou pral kapab mande vann USDT pou resevwa goud.')"><span class="ico">🔄</span><b>Vann USDT</b><small>USDT → Goud</small></button>
-  <button class="action" onclick="show('Voye USDT','Ou pral kapab antre adrès wallet destinatè a. N ap ajoute verifikasyon sekirite anvan nenpòt transfè reyèl.')"><span class="ico">📤</span><b>Voye USDT</b><small>Transfè sou wallet</small></button>
-  <button class="action" onclick="show('NatCash','NatCash ap sèvi kòm metòd peman. Entegrasyon ofisyèl ak verifikasyon tranzaksyon poko fèt.')"><span class="ico">📱</span><b>NatCash</b><small>Depo ak retrè</small></button>
+<section id="auth" class="card">
+ <h2 id="authTitle">Byenveni sou BIGCASH</h2>
+ <p class="muted">Kreye kont ou oswa konekte.</p>
+ <label>Nimewo telefòn</label>
+ <input id="phone" type="tel" placeholder="+509 0000 0000">
+ <label>PIN sekirite 6 chif</label>
+ <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="******">
+ <div id="confirmBox" class="hidden">
+  <label>Konfime PIN lan</label>
+  <input id="confirmPin" type="password" inputmode="numeric" maxlength="6" placeholder="******">
  </div>
- <h2>Dènye aktivite</h2>
- <div class="card">
-  <div class="item row"><div><b>Kont BIGCASH kreye</b><div class="muted">Aktivite demonstrasyon</div></div><span class="muted">—</span></div>
-  <div class="item row"><div><b>Pa gen tranzaksyon</b><div class="muted">Istwa w ap parèt isit la.</div></div><span>📋</span></div>
- </div>
- <div class="notice"><b>Enpòtan:</b> Sa a se premye modèl vizyèl BIGCASH la. Li pa resevwa ni voye lajan, li pa konekte ak NatCash oswa Binance, epi balans lan pa reyèl. Pou aktive sèvis finansye yo, n ap bezwen API/patenarya ofisyèl, backend sekirize, verifikasyon idantite ak pwoteksyon kont fwod.</div>
- <footer>© BIGCASH — Tout dwa rezève</footer>
+ <button class="primary" id="authButton" onclick="authenticate()">KONEKTE</button>
+ <p id="message"></p>
+ <button class="primary secondary" onclick="toggleAuth()">KREYE YON KONT / KONEKTE</button>
+ <p class="note">Demonstrasyon sèlman. Pa antre PIN bank ou. Pa gen vrè verifikasyon SMS oswa kont sekirize ki aktive.</p>
+</section>
+
+<div id="app" class="hidden">
+ <section class="card hero">
+  <small>Bonjou, <span id="customer">Kliyan BIGCASH</span></small>
+  <h2>Balans demonstrasyon</h2>
+  <div class="balance" id="balance">$0.00 USDT</div>
+  <small>Balans sa a pa reprezante lajan reyèl.</small>
+ </section>
+
+ <nav>
+  <button class="active" onclick="showPage('home',this)">Akèy</button>
+  <button onclick="showPage('trade',this)">Achte/Vann</button>
+  <button onclick="showPage('transfer',this)">Transfè</button>
+  <button onclick="showPage('profile',this)">Pwofil</button>
+ </nav>
+
+ <section id="home" class="page active">
+  <div class="card">
+   <h2>Sèvis BIGCASH</h2>
+   <div class="grid">
+    <button class="action" onclick="showPage('trade',null)"><span>💵</span>Achte USDT</button>
+    <button class="action" onclick="showPage('trade',null)"><span>💰</span>Vann USDT</button>
+    <button class="action" onclick="showPage('transfer',null)"><span>📤</span>Voye USDT</button>
+    <button class="action" onclick="showPage('history',null)"><span>📋</span>Istwa</button>
+   </div>
+  </div>
+  <div class="card">
+   <h2>Platfòm nou prevwa sipòte</h2>
+   <div class="row"><b>Binance</b><span>USDT</span></div>
+   <div class="row"><b>Pocket Option</b><span>USDT</span></div>
+   <div class="row"><b>Quotex</b><span>USDT</span></div>
+   <div class="row"><b>Lòt bous dijital</b><span>USDT</span></div>
+  </div>
+  <div class="card">
+   <h2>Dènye aktivite</h2>
+   <div id="recent" class="muted">Pa gen tranzaksyon demonstrasyon ankò.</div>
+   <button class="primary secondary" onclick="showPage('history',null)">Gade tout istwa</button>
+  </div>
+ </section>
+
+ <section id="trade" class="page">
+  <div class="card">
+   <h2>Achte oswa vann USDT</h2>
+   <label>Chwazi operasyon</label>
+   <select id="tradeType">
+    <option value="Acha">Achte USDT</option>
+    <option value="Vant">Vann USDT</option>
+   </select>
+   <label>Kantite USDT</label>
+   <input id="tradeAmount" type="number" min="1" placeholder="Egzanp: 10">
+   <label>Mwayen peman</label>
+   <select id="payment">
+    <option>NatCash (entegrasyon poko aktive)</option>
+    <option>Lòt mwayen (poko aktive)</option>
+   </select>
+   <label>Nimewo telefòn</label>
+   <input id="paymentPhone" type="tel" placeholder="+509 ...">
+   <button class="primary" onclick="demoTrade()">Kontinye (demonstrasyon)</button>
+   <p id="tradeMessage" class="muted"></p>
+  </div>
+ </section>
+
+ <section id="transfer" class="page">
+  <div class="card">
+   <h2>Transfè USDT</h2>
+   <label>Platfòm destinasyon</label>
+   <select id="platform">
+    <option>Binance</option>
+    <option>Pocket Option</option>
+    <option>Quotex</option>
+    <option>Lòt bous USDT</option>
+   </select>
+   <label>Adrès bous destinasyon</label>
+   <input id="wallet" placeholder="Adrès USDT destinasyon">
+   <label>Kantite USDT</label>
+   <input id="sendAmount" type="number" min="1" placeholder="Egzanp: 5">
+   <label>Rezo transfè</label>
+   <select id="network">
+    <option>TRC20</option>
+    <option>ERC20</option>
+    <option>BEP20</option>
+   </select>
+   <button class="primary" onclick="demoTransfer()">Prepare transfè demonstrasyon</button>
+   <p id="transferMessage" class="muted"></p>
+   <p class="note">Pa voye lajan sou adrès sa a. BIGCASH poko konekte ak okenn rezo blockchain.</p>
+  </div>
+ </section>
+
+ <section id="history" class="page">
+  <div class="card">
+   <h2>Istwa tranzaksyon</h2>
+   <div id="historyList" class="muted">Pa gen aktivite pou kounye a.</div>
+  </div>
+ </section>
+
+ <section id="profile" class="page">
+  <div class="card">
+   <h2>Pwofil kliyan</h2>
+   <p>Nimewo telefòn: <b id="profilePhone"></b></p>
+   <p>Non sèvis la: BIGCASH</p>
+   <p>Kalite kont: Demonstrasyon</p>
+   <button class="primary secondary" onclick="showPage('support',null)">Sipò kliyan</button>
+   <button class="primary" onclick="logout()">Dekonekte</button>
+  </div>
+ </section>
+
+ <section id="support" class="page">
+  <div class="card">
+   <h2>Sipò kliyan</h2>
+   <p class="muted">Ekri kesyon ou pou ekip BIGCASH.</p>
+   <textarea id="supportText" rows="4" placeholder="Kijan nou ka ede w?"></textarea>
+   <button class="primary" onclick="supportDemo()">Voye mesaj demonstrasyon</button>
+   <p id="supportMessage" class="muted"></p>
+  </div>
+ </section>
+
+ <section id="admin" class="page">
+  <div class="card">
+   <h2>Administrasyon - Demonstrasyon</h2>
+   <p>Kont kliyan ak tranzaksyon yo poko konekte ak yon bazdone.</p>
+   <p id="adminCount">0 tranzaksyon demonstrasyon</p>
+  </div>
+ </section>
+</div>
 </main>
-<div class="modal" id="modal" onclick="if(event.target===this)hide()"><div class="sheet"><button class="close" onclick="hide()">×</button><h3 id="mt"></h3><p id="mp"></p><button class="btn" onclick="hide()">Mwen konprann</button></div></div>
+
+<footer>BIGCASH © 2026 • Platfòm demonstrasyon</footer>
+
 <script>
-function show(t,p){document.getElementById('mt').textContent=t;document.getElementById('mp').textContent=p;document.getElementById('modal').classList.add('open')}
-function hide(){document.getElementById('modal').classList.remove('open')}
+let signup=false;
+let currentPhone="";
+let balance=0;
+let records=[];
+
+function toggleAuth(){
+ signup=!signup;
+ document.getElementById("confirmBox").classList.toggle("hidden",!signup);
+ document.getElementById("authTitle").textContent=signup?"Kreye kont BIGCASH":"Byenveni sou BIGCASH";
+ document.getElementById("authButton").textContent=signup?"KREYE KONT":"KONEKTE";
+ document.getElementById("message").textContent="";
+}
+function authenticate(){
+ const phone=document.getElementById("phone").value.trim();
+ const pin=document.getElementById("pin").value;
+ const confirm=document.getElementById("confirmPin").value;
+ if(!phone){message("Antre nimewo telefòn ou.");return;}
+ if(!/^[0-9]{6}$/.test(pin)){message("PIN lan dwe gen 6 chif.");return;}
+ if(signup && pin!==confirm){message("De PIN yo pa menm.");return;}
+ currentPhone=phone;
+ document.getElementById("auth").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
+ document.getElementById("customer").textContent=phone;
+ document.getElementById("profilePhone").textContent=phone;
+ updateBalance();
+}
+function message(t){document.getElementById("message").textContent=t;}
+function logout(){
+ document.getElementById("app").classList.add("hidden");
+ document.getElementById("auth").classList.remove("hidden");
+ document.getElementById("pin").value="";
+ document.getElementById("confirmPin").value="";
+ currentPhone="";
+}
+function showPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+}
+function addRecord(type,amount,details){
+ records.unshift({type,amount,details,date:new Date().toLocaleString()});
+ renderRecords();
+}
+function renderRecords(){
+ const html=records.map(r=>`<div class="row"><span><b>${r.type}</b><br>${r.details}<br><small>${r.date}</small></span><b>${r.amount} USDT</b></div>`).join("");
+ document.getElementById("historyList").innerHTML=html||"Pa gen aktivite pou kounye a.";
+ document.getElementById("recent").innerHTML=records.length?html.split("</div>")[0]+"</div>":"Pa gen tranzaksyon demonstrasyon ankò.";
+ document.getElementById("adminCount").textContent=records.length+" tranzaksyon demonstrasyon";
+}
+function updateBalance(){document.getElementById("balance").textContent="$"+balance.toFixed(2)+" USDT";}
+function demoTrade(){
+ const type=document.getElementById("tradeType").value;
+ const amount=Number(document.getElementById("tradeAmount").value);
+ if(!amount||amount<=0){document.getElementById("tradeMessage").textContent="Antre yon kantite ki valab.";return;}
+ addRecord(type,amount,"Demonstrasyon sèlman — pa gen peman.");
+ document.getElementById("tradeMessage").textContent="Demann demonstrasyon an anrejistre sou paj sa a sèlman. Pa gen lajan ki deplase.";
+}
+function demoTransfer(){
+ const amount=Number(document.getElementById("sendAmount").value);
+ const wallet=document.getElementById("wallet").value.trim();
+ if(!amount||amount<=0||!wallet){document.getElementById("transferMessage").textContent="Ranpli adrès ak kantite a.";return;}
+ addRecord("Transfè",amount,document.getElementById("platform").value+" / "+document.getElementById("network").value);
+ document.getElementById("transferMessage").textContent="Sa se yon tès koòdone sèlman. Pa gen transfè ki fèt.";
+}
+function supportDemo(){
+ document.getElementById("supportMessage").textContent="Mesaj demonstrasyon an parèt sou paj la sèlman. Sipò reyèl poko konekte.";
+}
 </script>
 </body>
 </html>
