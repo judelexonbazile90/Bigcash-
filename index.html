@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b35">
+<title>BIGCASH | Bous dijital</title>
+<style>
+:root{--navy:#101b35;--navy2:#18294b;--gold:#e7bd62;--bg:#f4f6fa;--ink:#17233b;--muted:#718096;--white:#fff;--line:#e7ebf2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:white;padding:22px 18px 28px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center}.logo{font-size:24px;font-weight:900;letter-spacing:1px}.logo span{color:var(--gold)}.tag{font-size:10px;color:#cbd5e1;letter-spacing:2px;margin-top:4px}
+.pill{border:1px solid #52617b;border-radius:30px;padding:8px 11px;font-size:11px;color:#f4d996}
+main{max-width:520px;margin:auto;padding:0 16px 36px}.balance{margin-top:-2px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:18px;margin-top:20px}
+.small{font-size:12px;color:#cbd5e1}.amount{font-size:30px;font-weight:800;margin:8px 0}.demo{font-size:10px;color:#f6d98e}
+h2{font-size:17px;margin:24px 0 12px}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.action{background:white;border:1px solid var(--line);border-radius:15px;padding:17px 12px;text-align:left;cursor:pointer;color:var(--ink);box-shadow:0 3px 12px #14213b08}
+.action .ico{font-size:22px;display:block;margin-bottom:10px}.action b{font-size:14px}.action small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.muted{color:var(--muted);font-size:12px}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0;padding-bottom:0}
+.btn{background:var(--navy);color:white;border:0;border-radius:12px;padding:13px 16px;font-weight:700;width:100%;cursor:pointer;margin-top:12px}
+.notice{background:#fff8e8;border:1px solid #f2dfb4;color:#72551a;border-radius:12px;padding:12px;font-size:11px;line-height:1.5;margin-top:16px}
+footer{text-align:center;color:#8993a5;font-size:10px;padding:22px}
+.modal{display:none;position:fixed;inset:0;background:#07122599;align-items:flex-end;justify-content:center;padding:14px;z-index:5}.modal.open{display:flex}
+.sheet{background:white;border-radius:20px 20px 14px 14px;padding:20px;width:100%;max-width:500px}
+.sheet h3{margin:0 0 8px}.sheet p{font-size:13px;color:var(--muted);line-height:1.5}
+input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;margin:7px 0;font-size:14px}
+.close{float:right;border:0;background:#eef1f6;border-radius:50%;width:30px;height:30px;font-size:18px}
+@media(min-width:600px){body{padding:25px 0}header{max-width:520px;margin:auto;border-radius:24px}main{padding-bottom:20px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><div class="logo">BIG<span>CASH</span></div><div class="tag">PLATFÒM FINANSYE DIJITAL</div></div><div class="pill">VÈSYON DEMO</div></div>
+ <div class="balance"><div class="small">Balans total (demo)</div><div class="amount">0.00 USD</div><div class="demo">Egzanp entèfas — pa gen lajan reyèl ladan l</div></div>
+</header>
+<main>
+ <h2>Bonjou 👋</h2>
+ <div class="muted">Byenvini sou espas BIGCASH ou.</div>
+ <h2>Sèvis prensipal yo</h2>
+ <div class="actions">
+  <button class="action" onclick="show('Achte USDT','Nan vèsyon reyèl la, ou pral kapab mande achte USDT ak goud. Peman NatCash poko konekte.')"><span class="ico">💵</span><b>Achte USDT</b><small>Goud → USDT</small></button>
+  <button class="action" onclick="show('Vann USDT','Nan vèsyon reyèl la, ou pral kapab mande vann USDT pou resevwa goud.')"><span class="ico">🔄</span><b>Vann USDT</b><small>USDT → Goud</small></button>
+  <button class="action" onclick="show('Voye USDT','Ou pral kapab antre adrès wallet destinatè a. N ap ajoute verifikasyon sekirite anvan nenpòt transfè reyèl.')"><span class="ico">📤</span><b>Voye USDT</b><small>Transfè sou wallet</small></button>
+  <button class="action" onclick="show('NatCash','NatCash ap sèvi kòm metòd peman. Entegrasyon ofisyèl ak verifikasyon tranzaksyon poko fèt.')"><span class="ico">📱</span><b>NatCash</b><small>Depo ak retrè</small></button>
+ </div>
+ <h2>Dènye aktivite</h2>
+ <div class="card">
+  <div class="item row"><div><b>Kont BIGCASH kreye</b><div class="muted">Aktivite demonstrasyon</div></div><span class="muted">—</span></div>
+  <div class="item row"><div><b>Pa gen tranzaksyon</b><div class="muted">Istwa w ap parèt isit la.</div></div><span>📋</span></div>
+ </div>
+ <div class="notice"><b>Enpòtan:</b> Sa a se premye modèl vizyèl BIGCASH la. Li pa resevwa ni voye lajan, li pa konekte ak NatCash oswa Binance, epi balans lan pa reyèl. Pou aktive sèvis finansye yo, n ap bezwen API/patenarya ofisyèl, backend sekirize, verifikasyon idantite ak pwoteksyon kont fwod.</div>
+ <footer>© BIGCASH — Tout dwa rezève</footer>
+</main>
+<div class="modal" id="modal" onclick="if(event.target===this)hide()"><div class="sheet"><button class="close" onclick="hide()">×</button><h3 id="mt"></h3><p id="mp"></p><button class="btn" onclick="hide()">Mwen konprann</button></div></div>
+<script>
+function show(t,p){document.getElementById('mt').textContent=t;document.getElementById('mp').textContent=p;document.getElementById('modal').classList.add('open')}
+function hide(){document.getElementById('modal').classList.remove('open')}
+</script>
+</body>
+</html>
