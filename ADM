@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIGCASH ADMIN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:white;font-family:Arial}
+header{background:#10233d;padding:18px;color:#e8bd55}
+header h2{margin:0}
+main{padding:16px;max-width:900px;margin:auto}
+.card{background:#10233d;padding:16px;border-radius:12px;margin:12px 0}
+h3{color:#e8bd55}
+input,select,button{width:100%;padding:12px;margin:7px 0;border:0;border-radius:7px}
+button{background:#e8bd55;color:#071426;font-weight:bold}
+.danger{background:#b93434;color:white}
+.green{background:#23865b;color:white}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat div{background:#193452;padding:15px;border-radius:10px}
+small{color:#bdc9d8}
+.hidden{display:none}
+.item{border-bottom:1px solid #40516a;padding:12px 0}
+</style>
+</head>
+<body>
+<header>
+<h2>BIGCASH ADMIN</h2>
+<small>Espas administratè</small>
+</header>
+
+<main>
+<div id="login" class="card">
+<h3>Koneksyon ADMIN</h3>
+<input id="username" placeholder="Non administratè">
+<input id="password" type="password" placeholder="Modpas demonstrasyon">
+<button onclick="connect()">KONEKTE</button>
+<p id="error"></p>
+</div>
+
+<div id="panel" class="hidden">
+<div class="card">
+<h3>Byenveni nan BIGCASH</h3>
+<button class="danger" onclick="logout()">DEKONEKTE</button>
+</div>
+
+<div class="stat">
+<div><small>Kliyan demo</small><h2 id="clients">3</h2></div>
+<div><small>Demann total</small><h2 id="total">3</h2></div>
+<div><small>Demann an atant</small><h2 id="pending">3</h2></div>
+<div><small>Demann trete</small><h2 id="done">0</h2></div>
+</div>
+
+<div class="card">
+<h3>Jesyon kliyan</h3>
+<div id="clientList"></div>
+</div>
+
+<div class="card">
+<h3>Demann Achte / Vann / Transfè</h3>
+<div id="requests"></div>
+</div>
+
+<div class="card">
+<h3>Ajoute yon demann demonstrasyon</h3>
+<input id="customer" placeholder="Non kliyan demo">
+<select id="type">
+<option>Achte USDT</option>
+<option>Vann USDT</option>
+<option>Transfè USDT</option>
+</select>
+<input id="amount" type="number" placeholder="Kantite USDT demo">
+<button onclick="addRequest()">AJOUTE DEMANN</button>
+</div>
+
+<div class="card">
+<h3>Istorik tranzaksyon</h3>
+<div id="history"></div>
+</div>
+
+<div class="card">
+<h3>Sipò kliyan</h3>
+<p>Espas pou jere mesaj kliyan yo.</p>
+<textarea id="support" placeholder="Ekri yon nòt sipò demo..."></textarea>
+<button onclick="saveSupport()">ANREJISTRE NÒT</button>
+<p id="supportMsg"></p>
+</div>
+</div>
+</main>
+
+<script>
+const ADMIN_USER="admin";
+const ADMIN_PASS="BCdemo2026";
+
+let clients=["Kliyan Demo 1","Kliyan Demo 2","Kliyan Demo 3"];
+let requests=[
+{id:1,name:"Kliyan Demo 1",type:"Achte USDT",amount:20,status:"An atant"},
+{id:2,name:"Kliyan Demo 2",type:"Vann USDT",amount:10,status:"An atant"},
+{id:3,name:"Kliyan Demo 3",type:"Transfè USDT",amount:5,status:"An atant"}
+];
+let history=[];
+
+function connect(){
+if(username.value===ADMIN_USER && password.value===ADMIN_PASS){
+login.classList.add("hidden");
+panel.classList.remove("hidden");
+render();
+}else{
+error.textContent="Non oswa modpas pa kòrèk.";
+}
+}
+function logout(){
+panel.classList.add("hidden");
+login.classList.remove("hidden");
+password.value="";
+}
+function addRequest(){
+let name=customer.value.trim();
+let amount=Number(document.getElementById("amount").value);
+if(!name || amount<=0){alert("Ranpli non ak kantite a.");return;}
+let id=Date.now();
+requests.push({id,name,type:document.getElementById("type").value,amount,status:"An atant"});
+if(!clients.includes(name))clients.push(name);
+customer.value="";
+document.getElementById("amount").value="";
+render();
+}
+function changeStatus(id,status){
+let r=requests.find(x=>x.id===id);
+if(!r)return;
+r.status=status;
+history.unshift(r.name+" - "+r.type+" - "+r.amount+" USDT - "+status);
+render();
+}
+function render(){
+document.getElementById("clients").textContent=clients.length;
+document.getElementById("total").textContent=requests.length;
+document.getElementById("pending").textContent=requests.filter(x=>x.status==="An atant").length;
+document.getElementById("done").textContent=requests.filter(x=>x.status!=="An atant").length;
+
+document.getElementById("clientList").innerHTML=clients.map(c=>
+`<div class="item">${safe(c)}</div>`).join("");
+
+document.getElementById("requests").innerHTML=requests.map(r=>
+`<div class="item">
+<strong>${safe(r.name)}</strong><br>
+${safe(r.type)}: ${r.amount} USDT<br>
+Estati: ${safe(r.status)}
+${r.status==="An atant"?
+`<button class="green" onclick="changeStatus(${r.id},'Aksepte demo')">AKSEPTE DEMO</button>
+<button class="danger" onclick="changeStatus(${r.id},'Refize demo')">REFIZE DEMO</button>`:""}
+</div>`).join("");
+
+document.getElementById("history").innerHTML=history.length?
+history.map(x=>`<div class="item">${safe(x)}</div>`).join(""):"Pa gen istorik toujou.";
+}
+function safe(value){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
+}
+function saveSupport(){
+document.getElementById("supportMsg").textContent=
+"Nòt demonstrasyon an parèt. Li pa anrejistre sou sèvè.";
+}
+</script>
+</body>
+</html>
